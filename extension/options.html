@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Grab — Setup</title>
+    <link rel="stylesheet" href="styles/base.css" />
+    <link rel="stylesheet" href="styles/options.css" />
+  </head>
+  <body>
+    <div class="options-shell">
+      <header class="options-head">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3.5v10.5" />
+              <path d="m7.8 10 4.2 4.2 4.2-4.2" />
+              <path d="M5 18.5v1.7h14v-1.7" />
+            </svg>
+          </div>
+          <div>
+            <p class="eyebrow">Browser downloader</p>
+            <h1>Grab setup</h1>
+          </div>
+        </div>
+        <div class="head-actions">
+          <button id="checkBtn" class="button ghost" type="button">Check helper</button>
+          <button id="saveBtn" class="button primary" type="button">Save changes</button>
+        </div>
+      </header>
+
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">YouTube / Instagram / local</p>
+          <h2>Paste a link.<br /><span>Keep the file.</span></h2>
+          <p class="lede">
+            Grab is the browser front end. A small helper on this computer does the real
+            work with <code>yt-dlp</code> and <code>FFmpeg</code>, then saves the finished
+            video to your downloads folder.
+          </p>
+        </div>
+
+        <aside class="connection-card" aria-labelledby="connectionTitle">
+          <div class="connection-head">
+            <p id="connectionTitle" class="section-label">Connection</p>
+            <span id="helperPill" class="health-pill" data-state="busy" role="status" aria-live="polite">
+              <span class="dot" aria-hidden="true"></span>
+              <span id="helperPillText">Checking</span>
+            </span>
+          </div>
+          <p id="helperStatus" class="connection-title">Looking for the helper…</p>
+          <p id="helperCopy" class="connection-copy">
+            The helper should be listening on <code>127.0.0.1:8787</code>.
+          </p>
+          <div class="version-rows" aria-label="Helper versions">
+            <div class="version-row">
+              <span>Helper</span>
+              <code id="helperVersion">—</code>
+            </div>
+            <div class="version-row">
+              <span>yt-dlp</span>
+              <code id="ytdlpVersion">—</code>
+            </div>
+            <div class="version-row">
+              <span>FFmpeg</span>
+              <code id="ffmpegVersion">—</code>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <main class="options-grid">
+        <section class="panel" aria-labelledby="downloadTitle">
+          <div class="panel-head">
+            <span class="panel-index" aria-hidden="true">01</span>
+            <div>
+              <h2 id="downloadTitle">Download behavior</h2>
+              <p>Choose the format in the popup; cookies and the save folder live here.</p>
+            </div>
+          </div>
+
+          <label class="field" for="cookiesSelect">
+            <span class="field-label">Instagram cookies</span>
+            <span class="select-wrap">
+              <select id="cookiesSelect">
+                <option value="none">No cookies — public media only</option>
+                <option value="edge">Read from Microsoft Edge</option>
+                <option value="chrome">Read from Google Chrome</option>
+              </select>
+            </span>
+            <span class="field-help">
+              Only needed when Instagram asks you to sign in. The cookies stay on this
+              computer and are handed directly to yt-dlp.
+            </span>
+          </label>
+
+          <div class="folder-block">
+            <label class="folder-copy" for="folderInput">
+              <span class="field-label">Save folder</span>
+              <input
+                id="folderInput"
+                class="folder-input"
+                type="text"
+                spellcheck="false"
+                autocomplete="off"
+                placeholder="C:\Users\you\Downloads\Grab"
+              />
+            </label>
+            <div class="folder-actions">
+              <button id="saveFolderBtn" class="button primary" type="button">Save folder</button>
+              <button id="openFolderBtn" class="button ghost" type="button" disabled>Open</button>
+              <button id="defaultFolderBtn" class="text-button" type="button">Use default</button>
+            </div>
+            <p id="folderMessage" class="folder-message">
+              Use a full path. Grab creates the folder if it does not exist.
+            </p>
+          </div>
+
+          <div class="note-row">
+            <span class="note-tag">Search</span>
+            <p>
+              A typed command such as “download Interstellar trailer by Warner Bros” searches
+              YouTube and shows five results in the popup. Pick one, then it downloads with the
+              selected format and quality.
+            </p>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="helperTitle">
+          <div class="panel-head">
+            <span class="panel-index" aria-hidden="true">02</span>
+            <div>
+              <h2 id="helperTitle">Local helper</h2>
+              <p>The extension talks only to this computer. Start the helper when you need it.</p>
+            </div>
+          </div>
+
+          <ol class="setup-steps">
+            <li>
+              <span class="step-number" aria-hidden="true">1</span>
+              <div>
+                <p class="step-title">Start the helper</p>
+                <p class="step-copy">
+                  Double-click <code>start-helper.cmd</code> in the Grab project folder. Keep
+                  that window open while downloading.
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="step-number" aria-hidden="true">2</span>
+              <div>
+                <p class="step-title">Load the extension</p>
+                <p class="step-copy">
+                  Open <code>chrome://extensions</code> or <code>edge://extensions</code>, turn
+                  on Developer mode, and choose <strong>Load unpacked</strong> → Grab’s
+                  <code>extension</code> folder.
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="step-number" aria-hidden="true">3</span>
+              <div>
+                <p class="step-title">Check the connection</p>
+                <p class="step-copy">
+                  Use <strong>Check helper</strong> above. “Ready” means both yt-dlp and
+                  FFmpeg answered.
+                </p>
+              </div>
+            </li>
+          </ol>
+
+          <div class="helper-actions">
+            <button id="setupCheckBtn" class="button ghost" type="button">Check again</button>
+            <span class="helper-address"><code>127.0.0.1:8787</code></span>
+          </div>
+        </section>
+
+        <section class="panel panel-wide" aria-labelledby="logicTitle">
+          <div class="panel-head">
+            <span class="panel-index" aria-hidden="true">03</span>
+            <div>
+              <h2 id="logicTitle">How Grab decides</h2>
+              <p>Three small rules keep the extension predictable.</p>
+            </div>
+          </div>
+
+          <div class="logic-grid">
+            <article class="logic-item">
+              <p class="logic-label">A link</p>
+              <h3>Exact media</h3>
+              <p>Grab checks the host and strips tracking parameters before handing the URL to yt-dlp.</p>
+            </article>
+            <article class="logic-item">
+              <p class="logic-label">A command</p>
+              <h3>Choose a result</h3>
+              <p>“download <em>title</em> by <em>creator</em>” searches YouTube and lets you pick from five matches.</p>
+            </article>
+            <article class="logic-item">
+              <p class="logic-label">Many requests</p>
+              <h3>One at a time</h3>
+              <p>Jobs queue instead of fighting over network bandwidth and FFmpeg. Progress stays in the popup.</p>
+            </article>
+          </div>
+
+          <div class="limits-row">
+            <p><strong>Private Instagram media</strong> may need a signed-in browser and the cookie option above.</p>
+            <p><strong>Downloads stay local.</strong> There is no Grab account and no upload server.</p>
+            <p><strong>Download only what you have the right to keep.</strong> Respect the platform and the creator.</p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="options-foot">
+        <span>Grab 0.1.0 · Manifest V3</span>
+        <span>Extension UI <span class="arrow" aria-hidden="true">→</span> localhost helper <span class="arrow" aria-hidden="true">→</span> yt-dlp + FFmpeg</span>
+      </footer>
+    </div>
+
+    <div id="toast" class="options-toast" role="status" aria-live="polite" hidden></div>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

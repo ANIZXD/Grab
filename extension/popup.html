@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Grab</title>
+    <link rel="stylesheet" href="styles/base.css" />
+    <link rel="stylesheet" href="styles/popup.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <header class="popup-head">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3.5v10.5" />
+            <path d="m7.8 10 4.2 4.2 4.2-4.2" />
+            <path d="M5 18.5v1.7h14v-1.7" />
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <p class="eyebrow">YouTube · Instagram</p>
+          <h1>Grab</h1>
+        </div>
+        <div id="healthPill" class="health-pill" data-state="busy" role="status" aria-live="polite">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="healthText">Checking</span>
+        </div>
+      </header>
+
+      <section id="offlineBanner" class="offline-banner" hidden>
+        <div>
+          <p id="offlineTitle" class="offline-title">Helper is offline</p>
+          <p id="offlineCopy" class="offline-copy">Start the helper, then check again.</p>
+        </div>
+        <button id="retryHealthBtn" class="mini-button" type="button">Retry</button>
+      </section>
+
+      <section class="composer" aria-labelledby="composerTitle">
+        <div class="composer-head">
+          <h2 id="composerTitle" class="section-label">Link or command</h2>
+          <button id="pasteBtn" class="text-button" type="button">Paste</button>
+        </div>
+        <label class="sr-only" for="input">Video link or download command</label>
+        <textarea
+          id="input"
+          rows="2"
+          spellcheck="false"
+          autocomplete="off"
+          placeholder="Paste a link, or type “download Interstellar trailer by Warner Bros”"
+        ></textarea>
+        <p id="inputMessage" class="input-message" role="status" aria-live="polite">
+          Links download now. Titles search YouTube, then you pick a result.
+        </p>
+        <div class="download-options">
+          <div class="option-field">
+            <span class="option-label">Format</span>
+            <div id="formatGroup" class="segmented" role="group" aria-label="Download format">
+              <button id="formatVideo" class="segment is-active" type="button" data-format="video" aria-pressed="true">
+                Video <span>MP4</span>
+              </button>
+              <button id="formatAudio" class="segment" type="button" data-format="audio" aria-pressed="false">
+                Audio <span>MP3</span>
+              </button>
+            </div>
+          </div>
+          <label class="option-field quality-field" for="qualitySelect">
+            <span class="option-label">Quality</span>
+            <span class="select-wrap">
+              <select id="qualitySelect">
+                <option value="best">Best available</option>
+                <option value="1080">1080p</option>
+                <option value="720">720p</option>
+                <option value="480">480p</option>
+              </select>
+            </span>
+          </label>
+        </div>
+        <div class="composer-actions">
+          <button id="downloadBtn" class="button primary download-button" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 4v10" />
+              <path d="m8 10 4 4 4-4" />
+              <path d="M5 19h14" />
+            </svg>
+            <span>Download</span>
+          </button>
+          <button id="folderBtn" class="button ghost" type="button" title="Open the download folder">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3.5 7.5h6l1.7 2h8.3v8.2a1.8 1.8 0 0 1-1.8 1.8H5.3a1.8 1.8 0 0 1-1.8-1.8Z" />
+              <path d="M3.5 7.5V5.8A1.8 1.8 0 0 1 5.3 4h4.1l1.2 1.5" />
+            </svg>
+            <span>Folder</span>
+          </button>
+        </div>
+      </section>
+
+      <section id="searchSection" class="search-section" hidden aria-labelledby="searchTitle">
+        <div class="search-head">
+          <div class="search-title-row">
+            <h2 id="searchTitle" class="section-label">Choose a result</h2>
+            <span id="searchQuery" class="search-query"></span>
+          </div>
+          <button id="searchCloseBtn" class="text-button" type="button">Close</button>
+        </div>
+        <div id="searchList" class="search-list"></div>
+      </section>
+
+      <section class="queue" aria-labelledby="queueTitle">
+        <div class="queue-head">
+          <div class="queue-title-row">
+            <h2 id="queueTitle" class="section-label">Queue</h2>
+            <span id="queueCount" class="queue-count">0</span>
+          </div>
+          <button id="refreshBtn" class="text-button" type="button">Refresh</button>
+        </div>
+        <div id="jobList" class="job-list">
+          <p class="queue-empty">Nothing downloading yet.</p>
+        </div>
+      </section>
+
+      <footer class="popup-foot">
+        <button id="optionsBtn" class="text-button" type="button">Settings</button>
+        <span class="foot-note">local helper · <code>127.0.0.1:8787</code></span>
+      </footer>
+
+      <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    </main>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

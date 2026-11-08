@@ -1,0 +1,17 @@
+{
+  "name": "grab-video-downloader",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Grab — a Chrome/Edge video downloader backed by a local yt-dlp helper.",
+  "scripts": {
+    "start": "node helper/server.mjs",
+    "start:helper": "node helper/server.mjs",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "check": "node scripts/check.mjs",
+    "icons": "powershell -ExecutionPolicy Bypass -File scripts/make-icons.ps1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

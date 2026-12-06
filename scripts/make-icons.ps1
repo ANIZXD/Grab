@@ -45,18 +45,18 @@ function New-GrabIcon {
   $surfaceBrush = [System.Drawing.Drawing2D.LinearGradientBrush]::new(
     [System.Drawing.PointF]::new(16, 8),
     [System.Drawing.PointF]::new(112, 120),
-    [System.Drawing.ColorTranslator]::FromHtml("#182118"),
-    [System.Drawing.ColorTranslator]::FromHtml("#090c09")
+    [System.Drawing.ColorTranslator]::FromHtml("#151b28"),
+    [System.Drawing.ColorTranslator]::FromHtml("#090c14")
   )
   $graphics.FillPath($surfaceBrush, $surface)
 
   $edgePen = [System.Drawing.Pen]::new(
-    [System.Drawing.ColorTranslator]::FromHtml("#334033"),
+    [System.Drawing.ColorTranslator]::FromHtml("#2a354a"),
     2
   )
   $graphics.DrawPath($edgePen, $surface)
 
-  $accent = [System.Drawing.ColorTranslator]::FromHtml("#d7ff75")
+  $accent = [System.Drawing.ColorTranslator]::FromHtml("#60a5fa")
   $arrowPen = [System.Drawing.Pen]::new($accent, 9)
   $arrowPen.StartCap = [System.Drawing.Drawing2D.LineCap]::Round
   $arrowPen.EndCap = [System.Drawing.Drawing2D.LineCap]::Round

@@ -2,21 +2,21 @@
 :root {
   color-scheme: dark;
   --ink: #080a08;
-  --surface: #0f130f;
-  --surface-2: #151b15;
-  --surface-3: #1c241c;
-  --line: #2a352a;
-  --line-soft: #202920;
-  --text: #eff5ec;
-  --muted: #93a094;
-  --muted-2: #657166;
-  --accent: #d7ff75;
-  --accent-strong: #b8e948;
-  --accent-dim: #8db341;
-  --mint: #7de2b7;
-  --coral: #ff826d;
-  --amber: #f3c45a;
-  --shadow: 0 24px 70px rgb(0 0 0 / 0.45);
+  --surface: #0f131a;
+  --surface-2: #151b28;
+  --surface-3: #1c2435;
+  --line: #2a354a;
+  --line-soft: #202938;
+  --text: #e8f0fc;
+  --muted: #8aa4c8;
+  --muted-2: #5a7ba8;
+  --accent: #60a5fa;
+  --accent-strong: #38bdf8;
+  --accent-dim: #4a9fd4;
+  --mint: #7dd3fc;
+  --coral: #f87171;
+  --amber: #fbbf24;
+  --shadow: 0 24px 70px rgb(0 0 0 / 0.55);
   --font: "Segoe UI", "Aptos", system-ui, -apple-system, sans-serif;
   --mono: "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 }
@@ -33,8 +33,8 @@ body {
 
 body {
   background:
-    radial-gradient(900px 460px at 88% -16%, rgb(215 255 117 / 0.1), transparent 64%),
-    radial-gradient(640px 380px at -12% 92%, rgb(125 226 183 / 0.05), transparent 72%),
+    radial-gradient(900px 460px at 88% -16%, rgb(96 165 250 / 0.1), transparent 64%),
+    radial-gradient(640px 380px at -12% 92%, rgb(125 211 252 / 0.05), transparent 72%),
     var(--ink);
   color: var(--text);
   font-family: var(--font);
@@ -67,12 +67,12 @@ code {
 }
 
 ::selection {
-  background: rgb(215 255 117 / 0.28);
+  background: rgb(96 165 250 / 0.28);
   color: var(--text);
 }
 
 :focus-visible {
-  outline: 2px solid rgb(215 255 117 / 0.75);
+  outline: 2px solid rgb(96 165 250 / 0.75);
   outline-offset: 2px;
 }
 
@@ -146,11 +146,11 @@ code {
 
 .button.primary {
   background: var(--accent);
-  color: #172009;
+  color: #0a1520;
 }
 
 .button.primary:hover:not(:disabled) {
-  background: #e2ff96;
+  background: #93c5fd;
 }
 
 .button.ghost {
@@ -177,9 +177,9 @@ code {
   height: 42px;
   flex: 0 0 auto;
   place-items: center;
-  border: 1px solid rgb(215 255 117 / 0.3);
+  border: 1px solid rgb(96 165 250 / 0.3);
   border-radius: 13px;
-  background: linear-gradient(145deg, rgb(215 255 117 / 0.2), rgb(215 255 117 / 0.035));
+  background: linear-gradient(145deg, rgb(96 165 250 / 0.2), rgb(96 165 250 / 0.035));
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1);
   color: var(--accent);
 }
@@ -213,13 +213,13 @@ code {
 }
 
 .health-pill[data-state="ready"] {
-  border-color: rgb(125 226 183 / 0.2);
+  border-color: rgb(125 211 252 / 0.2);
   color: var(--mint);
 }
 
 .health-pill[data-state="ready"] .dot {
   background: var(--mint);
-  box-shadow: 0 0 0 3px rgb(125 226 183 / 0.1);
+  box-shadow: 0 0 0 3px rgb(125 211 252 / 0.1);
 }
 
 .health-pill[data-state="busy"] .dot {

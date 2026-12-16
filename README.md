@@ -237,6 +237,19 @@ window also prints the full process output.
 **The extension changed but the popup looks old**
 Open the extensions page and press the reload icon on Grab, then reopen the popup.
 
+## Known limitations
+
+- **YouTube breaks periodically.** YouTube changes its player signature regularly; when
+  a download fails, update yt-dlp first — `yt-dlp -U` for the standalone binary, or
+  `pip install -U yt-dlp`. Grab is a thin interface over yt-dlp, so it moves at yt-dlp's
+  pace.
+- **Instagram usually needs cookies.** Sign-in-walled posts fail until you enable
+  "read cookies from browser" in Settings.
+- **Windows is the tested path.** The helper runs on macOS/Linux manually, but the
+  install scripts are Windows only.
+- **One download at a time.** Deliberate: parallel jobs on one yt-dlp process were less
+  reliable, and the queue makes pause/resume predictable.
+
 ## Rights and limits
 
 Grab does not bypass DRM or paid access. It downloads media that yt-dlp can already
